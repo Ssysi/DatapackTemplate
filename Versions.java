@@ -19,7 +19,9 @@ public class Versions {
         {"1.21.6"},
         {"1.21.7", "1.21.8"},
         {"1.21.9","1.21.10"},
-        {"1.21.11"}
+        {"1.21.11"},
+        {"26.1","26.1.1", "26.1.2"},
+        {"26.2"}
     };
     String version;
 
@@ -61,6 +63,8 @@ public class Versions {
                         case 17: return 81;
                         case 18: return 88.0;
                         case 19: return 94.1;
+                        case 20: return 101.1;
+                        case 21: return 107.1;
                     }
                 }
             }
