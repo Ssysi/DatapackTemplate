@@ -64,7 +64,7 @@ public class Main {
             template.generate();
             break;
             case "version":
-            System.out.println("v0.0.1");
+            System.out.println("v0.0.6");
             break;
             default:
             System.out.println(args[0] + " is not a valid command");
