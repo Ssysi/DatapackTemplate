@@ -12,6 +12,7 @@ public class Main {
         String mcVersion;
         double version;
         String datapackName;
+        String namespaceName;
         String description;
         String loadMessage;
 
@@ -37,6 +38,11 @@ public class Main {
                 System.out.print("Datapack name: ");
                 datapackName = scanner.nextLine();
             } while(datapackName.isEmpty() || datapackExists(path, worldName, datapackName));
+            //namespace name
+            do{
+                System.out.print("Namespace name: ");
+                namespaceName = scanner.nextLine();
+            } while(datapackName.isEmpty());
             //version
             do{
                 System.out.print("Minecraft version: ");
@@ -60,11 +66,11 @@ public class Main {
             scanner.close();
             //generate
             fullPath = path + worldName;
-            DefaultT template = new DefaultT(datapackName, version, description, loadMessage, fullPath);
+            DefaultT template = new DefaultT(datapackName, namespaceName, version, description, loadMessage, fullPath);
             template.generate();
             break;
             case "version":
-            System.out.println("v0.0.6");
+            System.out.println("v1.0");
             break;
             default:
             System.out.println(args[0] + " is not a valid command");
