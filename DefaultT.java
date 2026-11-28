@@ -4,13 +4,15 @@ import java.io.IOException;
 
 public class DefaultT {
     String name;
+    String namespace;
     double version;
     String description;
     String message;
     String path;
 
-    DefaultT(String name, double version, String description, String message, String path){
+    DefaultT(String name, String namespace, double version, String description, String message, String path){
         this.name = name;
+        this.namespace = namespace.replace(' ', '_');
         this.version = version;
         this.description = description;
         this.path = path;
@@ -40,13 +42,13 @@ public class DefaultT {
         if(version < 48){
             minecraftTags = new File(path + "/datapacks/" + name + "/data/minecraft/tags/functions");
             minecraftTags.mkdirs();
-            namespaceFunct = new File(path + "/datapacks/" + name + "/data/" + name.replace(' ', '_') + "/functions");
+            namespaceFunct = new File(path + "/datapacks/" + name + "/data/" + namespace + "/functions");
             namespaceFunct.mkdirs();
         } else{
         //directories for versions after 1.21
             minecraftTags = new File(path + "/datapacks/" + name + "/data/minecraft/tags/function");
             minecraftTags.mkdirs();
-            namespaceFunct = new File(path + "/datapacks/" + name + "/data/" + name.replace(' ', '_') + "/function");
+            namespaceFunct = new File(path + "/datapacks/" + name + "/data/" + namespace + "/function");
             namespaceFunct.mkdirs();
         }
         //writing load.json
@@ -54,7 +56,7 @@ public class DefaultT {
             FileWriter writer = new FileWriter(minecraftTags + "/load.json");
             writer.write("{\r\n" +
                                 "\"values\": [\r\n" +
-                                "    \"" + name.replace(' ', '_') + ":load\"\r\n" +
+                                "    \"" + namespace + ":load\"\r\n" +
                                 "]\r\n" +
                                 "}");
             writer.close();
@@ -66,7 +68,7 @@ public class DefaultT {
             FileWriter writer = new FileWriter(minecraftTags + "/tick.json");
             writer.write("{\r\n" +
                                 "\"values\": [\r\n" +
-                                "    \"" + name.replace(' ', '_') + ":tick\"\r\n" +
+                                "    \"" + namespace + ":tick\"\r\n" +
                                 "]\r\n" +
                                 "}");
             writer.close();
